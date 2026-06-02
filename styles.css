@@ -1,0 +1,500 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --bg-soft: #151925;
+  --panel: #1b2030;
+  --panel-2: #202638;
+  --line: #30384d;
+  --line-soft: #252c3d;
+  --text: #f4f6fb;
+  --muted: #9aa4b8;
+  --accent: #4f8cff;
+  --accent-hover: #3779ef;
+  --accent-soft: rgba(79, 140, 255, 0.14);
+  --warning: #f5b35b;
+  --warning-bg: rgba(245, 179, 91, 0.13);
+  --danger: #ff7474;
+  --danger-bg: rgba(255, 116, 116, 0.12);
+  --success: #67d18f;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+}
+
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f8;
+  --bg-soft: #e9edf3;
+  --panel: #ffffff;
+  --panel-2: #f8fafc;
+  --line: #d8dee8;
+  --line-soft: #edf0f5;
+  --text: #18202f;
+  --muted: #697386;
+  --accent: #245ddb;
+  --accent-hover: #1d4fbd;
+  --accent-soft: rgba(36, 93, 219, 0.11);
+  --warning: #a15c12;
+  --warning-bg: #fff5e7;
+  --danger: #b42318;
+  --danger-bg: #fff0ef;
+  --success: #177245;
+  --shadow: 0 14px 40px rgba(24, 32, 47, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(79, 140, 255, 0.12), transparent 32rem),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 22px 0 44px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0 22px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 2px;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.page-copy {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.summary-panel,
+.stat-card {
+  min-height: 104px;
+  padding: 16px;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.summary-panel,
+.stat-card {
+  display: grid;
+  align-content: space-between;
+  gap: 10px;
+}
+
+.summary-label,
+.summary-note,
+.stat-label {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.summary-panel strong,
+.stat-card strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--text);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.summary-panel {
+  border-color: rgba(245, 179, 91, 0.32);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.subscription-form,
+.list-panel {
+  background: rgba(27, 32, 48, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+body[data-theme="light"] .subscription-form,
+body[data-theme="light"] .list-panel {
+  background: var(--panel);
+}
+
+.subscription-form {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.section-heading {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.section-heading h2,
+.toolbar h2 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.section-heading p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.form-row {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text);
+  outline: none;
+}
+
+input::placeholder {
+  color: color-mix(in srgb, var(--muted) 72%, transparent);
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-actions,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.primary-button,
+.ghost-button,
+.tab,
+.icon-button {
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.primary-button {
+  padding: 0 16px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.primary-button:hover {
+  background: var(--accent-hover);
+}
+
+.ghost-button,
+.tab,
+.icon-button {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.ghost-button:hover,
+.tab:hover,
+.icon-button:hover {
+  background: var(--panel-2);
+}
+
+.ghost-button {
+  padding: 0 13px;
+  font-weight: 700;
+}
+
+.compact {
+  min-height: 36px;
+  font-size: 0.9rem;
+}
+
+.toolbar {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.toolbar-left {
+  min-width: 160px;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tab {
+  min-height: 32px;
+  padding: 0 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.tab.is-active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.list-panel {
+  min-height: 400px;
+  padding: 18px;
+}
+
+.subscription-list {
+  display: grid;
+  gap: 10px;
+}
+
+.subscription-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 38px;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+}
+
+.subscription-card.soon {
+  background: linear-gradient(90deg, var(--warning-bg), var(--panel-2) 75%);
+  border-color: rgba(245, 179, 91, 0.32);
+}
+
+.subscription-card.expired {
+  background: linear-gradient(90deg, var(--danger-bg), var(--panel-2) 75%);
+  border-color: rgba(255, 116, 116, 0.3);
+}
+
+.subscription-main {
+  min-width: 0;
+}
+
+.subscription-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 5px;
+  font-size: 1rem;
+}
+
+.subscription-title span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.badge.soon {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge.expired {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.subscription-meta {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+.date-block {
+  text-align: right;
+}
+
+.date-block strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.date-block span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.icon-button {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+  color: var(--danger);
+  font-size: 1.25rem;
+}
+
+.empty-state {
+  display: none;
+  min-height: 320px;
+  place-content: center;
+  padding: 34px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state.is-visible {
+  display: grid;
+}
+
+.empty-state h2 {
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 1.15rem;
+}
+
+.empty-state p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .subscription-form {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 22px, 1180px);
+    padding-top: 14px;
+  }
+
+  .page-header,
+  .header-actions,
+  .toolbar,
+  .toolbar-actions,
+  .subscription-card {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .date-block {
+    text-align: left;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .tab {
+    flex: 1;
+  }
+}
